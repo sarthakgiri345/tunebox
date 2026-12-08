@@ -17,147 +17,147 @@ body {
   min-height: 100vh;
   font-family: Arial, sans-serif;
   color: white;
-  background:
-    radial-gradient(circle at 20% 20%, #172b69, transparent 35%),
-    radial-gradient(circle at 80% 80%, #45145d, transparent 35%),
-    #080b18;
-  overflow-x: hidden;
+  background: radial-gradient(circle at top, #29205b, #090b1b 65%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
 
 .container {
-  width: 90%;
-  max-width: 500px;
-  margin: auto;
-  padding: 35px 0;
+  width: 100%;
+  max-width: 430px;
   text-align: center;
 }
 
 .logo {
   font-size: 38px;
   font-weight: bold;
-  color: #55d9ff;
-  text-shadow: 0 0 20px #168cff;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, #a78bfa, #38bdf8);
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
-.tagline {
-  color: #b9c4df;
-  margin-top: 10px;
+.subtitle {
+  color: #aaa9c7;
+  margin-bottom: 28px;
 }
 
-.disc {
-  width: 155px;
-  height: 155px;
-  margin: 35px auto 25px;
+.record {
+  width: 125px;
+  height: 125px;
+  margin: 0 auto 25px;
   border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle, #252a40 0px, #111629 3px,
-    #30364e 5px, #111629 8px
-  );
-  border: 5px solid #455174;
-  box-shadow: 0 0 35px #287cff;
-  display: grid;
-  place-items: center;
+  background: repeating-radial-gradient(circle, #17172c 0 5px, #303052 6px 8px);
+  border: 5px solid #6552bd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   animation: spin 8s linear infinite;
 }
 
-.disc span {
-  width: 48px;
-  height: 48px;
-  background: linear-gradient(135deg, #00d9ff, #a02cff);
+.record span {
+  width: 35px;
+  height: 35px;
+  background: linear-gradient(135deg, #a78bfa, #38bdf8);
   border-radius: 50%;
-  border: 5px solid #111629;
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
-.equalizer {
-  height: 65px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 30px;
-}
-
-.equalizer span {
-  width: 7px;
-  border-radius: 10px;
-  background: linear-gradient(#36eaff, #9d43ff);
-  animation: dance 0.8s ease-in-out infinite alternate;
-}
-
-.equalizer span:nth-child(1),
-.equalizer span:nth-child(7) { height: 20px; }
-.equalizer span:nth-child(2),
-.equalizer span:nth-child(6) { height: 40px; animation-delay: .2s; }
-.equalizer span:nth-child(3),
-.equalizer span:nth-child(5) { height: 55px; animation-delay: .4s; }
-.equalizer span:nth-child(4) { height: 30px; animation-delay: .1s; }
-
-@keyframes dance {
-  to { transform: scaleY(.35); }
-}
-
 .panel {
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(100,170,255,.25);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
   border-radius: 20px;
-  padding: 25px;
-  box-shadow: 0 10px 40px #0007;
-  backdrop-filter: blur(12px);
+  padding: 22px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
 }
 
 h2 {
-  margin-bottom: 18px;
+  margin-bottom: 15px;
+  font-size: 21px;
 }
 
 input {
   width: 100%;
   padding: 15px;
-  margin: 9px 0;
-  border: 1px solid #39496d;
+  margin: 8px 0;
+  border: 1px solid #48436d;
   border-radius: 12px;
-  background: #11182b;
-  color: white;
-  font-size: 16px;
   outline: none;
+  background: #15152d;
+  color: white;
+  font-size: 15px;
+}
+
+input::placeholder {
+  color: #9996b7;
 }
 
 button {
   width: 100%;
   padding: 15px;
-  margin-top: 12px;
+  margin-top: 10px;
   border: none;
   border-radius: 12px;
+  color: white;
   font-size: 16px;
   font-weight: bold;
-  color: white;
   cursor: pointer;
-  background: linear-gradient(100deg, #087dff, #8c35ff);
-  box-shadow: 0 0 18px #285dff55;
+  background: linear-gradient(90deg, #7655e8, #358eea);
 }
 
-button:hover {
-  opacity: .88;
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.join-btn {
-  background: linear-gradient(100deg, #8c35ff, #e33eac);
+.secondary {
+  background: #282747;
+  border: 1px solid #514c7d;
 }
 
-.note {
-  color: #9ba9c8;
-  font-size: 12px;
-  margin-top: 20px;
-  line-height: 1.6;
+.divider {
+  color: #aaa9c7;
+  margin: 18px 0;
 }
 
-#message {
-  margin-top: 15px;
-  color: #62eaff;
+.hidden {
+  display: none;
+}
+
+.room-code {
+  font-size: 30px;
+  letter-spacing: 4px;
+  color: #9fbcff;
+  margin: 18px 0;
   overflow-wrap: anywhere;
+}
+
+.status {
+  color: #b9b7d5;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.message {
+  min-height: 22px;
+  margin-top: 14px;
+  color: #fca5a5;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  display: inline-block;
+  background: #29244e;
+  color: #c4b5fd;
+  padding: 8px 16px;
+  border-radius: 20px;
+  margin: 8px 0;
 }
 </style>
 </head>
@@ -165,78 +165,68 @@ button:hover {
 <body>
 <div class="container">
 
-  <div class="logo">♫ TuneBox</div>
-  <p class="tagline">One Room. One DJ. Everyone Together.</p>
+  <div class="logo">TuneBox</div>
+  <p class="subtitle">Listen Together, Anywhere 🎵</p>
 
-  <div class="disc"><span></span></div>
+  <div class="record"><span></span></div>
 
-  <div class="equalizer">
-    <span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
+  <div class="panel" id="homePanel">
+    <h2>Create Your Room</h2>
+
+    <input id="createCode" type="text"
+      placeholder="Choose room code (e.g. MUSIC123)"
+      maxlength="20">
+
+    <button id="createBtn" onclick="createRoom()">Create Room</button>
+
+    <div class="divider">— OR JOIN A ROOM —</div>
+
+    <input id="joinCode" type="text"
+      placeholder="Enter room code"
+      maxlength="20">
+
+    <button id="joinBtn" onclick="joinRoom()">Join Room</button>
+
+    <div class="message" id="homeMessage"></div>
   </div>
 
-  <div class="panel">
-    <h2>Create Your Music Room</h2>
-    <input id="roomCode" placeholder="Apna Room Code likho">
-    <button onclick="createRoom()">CREATE ROOM</button>
+  <div class="panel hidden" id="roomPanel">
+    <h2>Your Room</h2>
 
-    <div style="margin:25px 0; color:#7182a8;">— OR —</div>
+    <div class="room-code" id="roomCodeDisplay"></div>
 
-    <h2>Join a Room</h2>
-    <input id="joinCode" placeholder="Room Code enter karo">
-    <button class="join-btn" onclick="joinRoom()">JOIN ROOM</button>
+    <div class="role" id="roleDisplay"></div>
 
-    <p id="message"></p>
+    <p class="status" id="roomStatus">Connecting...</p>
+
+    <button class="secondary" onclick="copyRoomCode()">Copy Room Code</button>
+    <button class="secondary" onclick="leaveRoom()">Leave Room</button>
+
+    <div class="message" id="roomMessage"></div>
   </div>
-
-  <p class="note">
-    Create a room, invite your friends and enjoy music together.
-    <br>Music starts when you press Play.
-  </p>
 
 </div>
 
-<script>
-function createRoom() {
-  const code = document.getElementById("roomCode").value.trim();
-  const message = document.getElementById("message");
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 
-  if (!code) {
-    message.textContent = "Please apna Room Code likho.";
-    return;
-  }
+import {
+  getAuth,
+  signInAnonymously
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
-  message.textContent =
-    "Room Code: " + code +
-    " — Design ready hai. Room service abhi connect nahi hui hai.";
-}
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  onSnapshot,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-function joinRoom() {
-  const code = document.getElementById("joinCode").value.trim();
-  const message = document.getElementById("message");
-
-  if (!code) {
-    message.textContent = "Please Room Code enter karo.";
-    return;
-  }
-
-  message.textContent =
-    "Room Code: " + code +
-    " — Room service abhi connect nahi hui hai.";
-}
-</script>
-
-</body>
-</html>
-
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCPY0yOD_OtQhPJalurLbxTgiBpXyuouCs",
+  apiKey: "AIzaSyCPY0yOD_OtqHjPJalurLbxTgiBpXyuouCs",
   authDomain: "tunebox-40db6.firebaseapp.com",
   projectId: "tunebox-40db6",
   storageBucket: "tunebox-40db6.firebasestorage.app",
@@ -244,5 +234,174 @@ const firebaseConfig = {
   appId: "1:80936836161:web:1cb7bebacfc9443c22bac0"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let currentRoom = null;
+let unsubscribeRoom = null;
+
+const homePanel = document.getElementById("homePanel");
+const roomPanel = document.getElementById("roomPanel");
+const homeMessage = document.getElementById("homeMessage");
+const roomMessage = document.getElementById("roomMessage");
+
+try {
+  const result = await signInAnonymously(auth);
+  currentUser = result.user;
+} catch (error) {
+  homeMessage.textContent = "Login error: " + error.message;
+}
+
+function cleanCode(value) {
+  return value.trim().toUpperCase();
+}
+
+function showRoom(code, role) {
+  currentRoom = code;
+
+  homePanel.classList.add("hidden");
+  roomPanel.classList.remove("hidden");
+
+  document.getElementById("roomCodeDisplay").textContent = code;
+  document.getElementById("roleDisplay").textContent =
+    role === "DJ" ? "🎧 You are the DJ" : "🎵 You are a Listener";
+
+  document.getElementById("roomStatus").textContent =
+    "Connecting to room...";
+
+  if (unsubscribeRoom) {
+    unsubscribeRoom();
+  }
+
+  const roomRef = doc(db, "rooms", code);
+
+  unsubscribeRoom = onSnapshot(roomRef, (snapshot) => {
+    if (!snapshot.exists()) {
+      document.getElementById("roomStatus").textContent =
+        "Room no longer exists.";
+      return;
+    }
+
+    const data = snapshot.data();
+
+    document.getElementById("roomStatus").textContent =
+      data.djUid ? "DJ: Connected" : "DJ: Not connected";
+  }, (error) => {
+    roomMessage.textContent = "Room error: " + error.message;
+  });
+}
+
+window.createRoom = async function() {
+  const code = cleanCode(document.getElementById("createCode").value);
+
+  if (!currentUser) {
+    homeMessage.textContent = "Please wait. Login is loading.";
+    return;
+  }
+
+  if (!/^[A-Z0-9_-]{3,20}$/.test(code)) {
+    homeMessage.textContent =
+      "Room code must be 3-20 letters, numbers, _ or -.";
+    return;
+  }
+
+  const button = document.getElementById("createBtn");
+  button.disabled = true;
+  homeMessage.textContent = "Creating room...";
+
+  try {
+    const roomRef = doc(db, "rooms", code);
+    const existingRoom = await getDoc(roomRef);
+
+    if (existingRoom.exists()) {
+      homeMessage.textContent = "This room code is already taken.";
+      return;
+    }
+
+    await setDoc(roomRef, {
+      code: code,
+      djUid: currentUser.uid,
+      createdAt: serverTimestamp(),
+      playback: {
+        status: "paused",
+        song: null,
+        position: 0
+      }
+    });
+
+    showRoom(code, "DJ");
+
+  } catch (error) {
+    homeMessage.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
+
+window.joinRoom = async function() {
+  const code = cleanCode(document.getElementById("joinCode").value);
+
+  if (!currentUser) {
+    homeMessage.textContent = "Please wait. Login is loading.";
+    return;
+  }
+
+  if (!/^[A-Z0-9_-]{3,20}$/.test(code)) {
+    homeMessage.textContent = "Enter a valid room code.";
+    return;
+  }
+
+  const button = document.getElementById("joinBtn");
+  button.disabled = true;
+  homeMessage.textContent = "Joining room...";
+
+  try {
+    const roomRef = doc(db, "rooms", code);
+    const roomSnapshot = await getDoc(roomRef);
+
+    if (!roomSnapshot.exists()) {
+      homeMessage.textContent = "Room not found.";
+      return;
+    }
+
+    const data = roomSnapshot.data();
+    const role = data.djUid === currentUser.uid ? "DJ" : "Listener";
+
+    showRoom(code, role);
+
+  } catch (error) {
+    homeMessage.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
+
+window.copyRoomCode = async function() {
+  if (!currentRoom) return;
+
+  try {
+    await navigator.clipboard.writeText(currentRoom);
+    roomMessage.textContent = "Room code copied!";
+  } catch {
+    roomMessage.textContent = "Copy not available on this browser.";
+  }
+};
+
+window.leaveRoom = function() {
+  if (unsubscribeRoom) {
+    unsubscribeRoom();
+    unsubscribeRoom = null;
+  }
+
+  currentRoom = null;
+  roomPanel.classList.add("hidden");
+  homePanel.classList.remove("hidden");
+  roomMessage.textContent = "";
+  homeMessage.textContent = "";
+};
+</script>
+
+</body>
+</html>
