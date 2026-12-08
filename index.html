@@ -1,3 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TuneBox - Listen Together</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 20% 20%, #172b69, transparent 35%),
+    radial-gradient(circle at 80% 80%, #45145d, transparent 35%),
+    #080b18;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+  margin: auto;
+  padding: 35px 0;
+  text-align: center;
+}
+
+.logo {
+  font-size: 38px;
+  font-weight: bold;
+  color: #55d9ff;
+  text-shadow: 0 0 20px #168cff;
+}
+
+.tagline {
+  color: #b9c4df;
+  margin-top: 10px;
+}
+
+.disc {
+  width: 155px;
+  height: 155px;
+  margin: 35px auto 25px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle, #252a40 0px, #111629 3px,
+    #30364e 5px, #111629 8px
+  );
+  border: 5px solid #455174;
+  box-shadow: 0 0 35px #287cff;
+  display: grid;
+  place-items: center;
+  animation: spin 8s linear infinite;
+}
+
+.disc span {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #00d9ff, #a02cff);
+  border-radius: 50%;
+  border: 5px solid #111629;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.equalizer {
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 30px;
+}
+
+.equalizer span {
+  width: 7px;
+  border-radius: 10px;
+  background: linear-gradient(#36eaff, #9d43ff);
+  animation: dance 0.8s ease-in-out infinite alternate;
+}
+
+.equalizer span:nth-child(1),
+.equalizer span:nth-child(7) { height: 20px; }
+.equalizer span:nth-child(2),
+.equalizer span:nth-child(6) { height: 40px; animation-delay: .2s; }
+.equalizer span:nth-child(3),
+.equalizer span:nth-child(5) { height: 55px; animation-delay: .4s; }
+.equalizer span:nth-child(4) { height: 30px; animation-delay: .1s; }
+
+@keyframes dance {
+  to { transform: scaleY(.35); }
+}
+
+.panel {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(100,170,255,.25);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 40px #0007;
+  backdrop-filter: blur(12px);
+}
+
+h2 {
+  margin-bottom: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  border: 1px solid #39496d;
+  border-radius: 12px;
+  background: #11182b;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  background: linear-gradient(100deg, #087dff, #8c35ff);
+  box-shadow: 0 0 18px #285dff55;
+}
+
+button:hover {
+  opacity: .88;
+}
+
+.join-btn {
+  background: linear-gradient(100deg, #8c35ff, #e33eac);
+}
+
+.note {
+  color: #9ba9c8;
+  font-size: 12px;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+#message {
+  margin-top: 15px;
+  color: #62eaff;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="logo">♫ TuneBox</div>
+  <p class="tagline">One Room. One DJ. Everyone Together.</p>
+
+  <div class="disc"><span></span></div>
+
+  <div class="equalizer">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="panel">
+    <h2>Create Your Music Room</h2>
+    <input id="roomCode" placeholder="Apna Room Code likho">
+    <button onclick="createRoom()">CREATE ROOM</button>
+
+    <div style="margin:25px 0; color:#7182a8;">— OR —</div>
+
+    <h2>Join a Room</h2>
+    <input id="joinCode" placeholder="Room Code enter karo">
+    <button class="join-btn" onclick="joinRoom()">JOIN ROOM</button>
+
+    <p id="message"></p>
+  </div>
+
+  <p class="note">
+    Create a room, invite your friends and enjoy music together.
+    <br>Music starts when you press Play.
+  </p>
+
+</div>
+
+<script>
+function createRoom() {
+  const code = document.getElementById("roomCode").value.trim();
+  const message = document.getElementById("message");
+
+  if (!code) {
+    message.textContent = "Please apna Room Code likho.";
+    return;
+  }
+
+  message.textContent =
+    "Room Code: " + code +
+    " — Design ready hai. Room service abhi connect nahi hui hai.";
+}
+
+function joinRoom() {
+  const code = document.getElementById("joinCode").value.trim();
+  const message = document.getElementById("message");
+
+  if (!code) {
+    message.textContent = "Please Room Code enter karo.";
+    return;
+  }
+
+  message.textContent =
+    "Room Code: " + code +
+    " — Room service abhi connect nahi hui hai.";
+}
+</script>
+
+</body>
+</html>
+
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 // TODO: Add SDKs for Firebase products that you want to use
