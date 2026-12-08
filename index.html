@@ -1,37 +1,87 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Website</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            background: black;
-            color: white;
-            text-align: center;
-            font-family: Arial;
-            padding: 30px;
-        }
-        h1 {
-            color: cyan;
-1        }
-        button {
-            background: cyan;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 10px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TuneBox</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#080b14;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  padding:25px 18px;
+}
+h1{color:#00e5ff;font-size:38px}
+.tag{color:#aaa}
+.card{
+  background:#151c2c;
+  padding:25px;
+  margin:22px auto;
+  border-radius:20px;
+  max-width:400px;
+}
+button{
+  background:#00e5ff;
+  color:#071018;
+  border:0;
+  padding:14px 25px;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:bold;
+  margin:8px;
+  width:90%;
+}
+input{
+  width:90%;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid #444;
+  background:#080b14;
+  color:white;
+  font-size:16px;
+  margin:10px;
+}
+#room{color:#00e5ff;font-size:25px}
+</style>
 </head>
 <body>
 
-    <h1>Welcome to My Website!</h1>
-    <h2>My Name is Sarthak</h2>
-    <p>This is my first website.</p>
+<h1>🎵 TuneBox</h1>
+<p class="tag">Listen Together, Anywhere</p>
 
-    <button>Click Me</button>
+<div class="card">
+<h2>🎧 Create Room</h2>
+<p>Create your own music room</p>
+<button onclick="createRoom()">Create Room</button>
+<p id="room"></p>
+</div>
+
+<div class="card">
+<h2>🔗 Join Room</h2>
+<input id="code" placeholder="Enter Room Code">
+<button onclick="joinRoom()">Join Room</button>
+<p id="message"></p>
+</div>
+
+<p class="tag">Made with ❤️ by Sarthak</p>
+
+<script>
+function createRoom(){
+ let code=Math.random().toString(36).substring(2,8).toUpperCase();
+ document.getElementById("room").innerText=
+ "Demo Room Code: "+code;
+}
+function joinRoom(){
+ let code=document.getElementById("code").value.trim();
+ document.getElementById("message").innerText=
+ code ? "Room system setup is coming next!" :
+ "Please enter Room Code";
+}
+</script>
 
 </body>
 </html>
-
-HTML
-
